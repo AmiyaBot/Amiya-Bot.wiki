@@ -1,7 +1,8 @@
-### 关于从 Amiya-Bot 3.0 迁移到 4.0
+### 版本迁移
 
-- 4.0 版本重写了大部分核心代码并舍弃了 Mysql 数据库，已导致 3.0 的代码无法迁移。
-- 4.0 在启动时会在目录下创建 `amiya.db` Sqlite 数据库。内含的 `user` 表与旧版本 `t_user` 表字段一致。用户数据可以手动迁移到Sqlite
+- 3.x -> 4.x
+    - 4.x 版本重写了大部分核心代码并舍弃了 Mysql 数据库，已导致 3.x 的代码无法迁移。
+    - 4.x 在启动时会在目录下创建 `amiya.db` Sqlite 数据库。内含的 `user` 表与旧版本 `t_user` 表字段一致。用户数据可以手动迁移到 Sqlite
 
 ### 代码部署
 
@@ -80,27 +81,18 @@ setting:
 ```
 
 3. 启动 Amiya 入口程序
+    - 在你的 Python 环境内运行主程序文件 `amiya.py` 即可启动 Amiya
+    - 若你尚未部署 mirai 套件，也可运行测试程序 `quickTest.py` 进行预部署
 
 ```bash
 python amiya.py
 ```
 
-> 在 Linux 下，最好使用<br>
-> ```bash
-> python3 amiya.py
-> ```
-> 或使用启动脚本（不同系统可能有些许不同，建议查阅 [此处](https://www.baidu.com/) ）<br>
-> ```bash
-> ./start.sh
-> ```
-> Windows 系统可使用启动脚本 `start.cmd` 启动（也可使用控制台手动启动）<br>
-> 注：Windows 启动脚本**需要管理员权限**，将会自动删除另一系统的启动脚本，更改 NTP 服务器至 `ntp.ntsc.ac.cn` （中国科学院国家授时中心）并校时（仅 Windows），且会在每次启动前更换 `pypi` 镜像至 `华为云` 并执行依赖检查。
-
 ### 功能测试方式
 
 - 离线测试
-    - 离线测试不需要启动 `mirai-console`
-    - 配置 `offline: true` 直接运行脚本 `quickTest.py`
+    - 离线测试不需要启动 mirai 套件
+    - 配置 `offline: true` 后直接运行脚本 `quickTest.py`
     - 可在脚本内选择测试方式。注意，测试方式只能使用一种
 
 ```python
@@ -122,8 +114,8 @@ python quickTest.py
 ```
 
 - 实际环境的封闭测试
-    - 配置封闭测试相关项后启动 Amiya
-    - 之后，Amiya 仅会回应封闭测试指定的群
+    - 实际环境属于正式部署 Amiya
+    - 配置封闭测试相关项后启动 Amiya，之后，Amiya 仅会回应封闭测试指定的群
 
 ```yaml
 account:
