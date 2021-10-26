@@ -11,11 +11,10 @@
 1. 安装 python 依赖
 
 ```bash
-pip3 install -r requirements.txt
+pip install -r requirements.txt
 ```
 
-> 依赖中的 graiax-silkcoder 库，若在 Windows 下安装，可能会出现编译失败的问题。原因是该库需要操作系统特定编译环境<br>
-> 安装 `Visual Studio 生成工具` 可解决此问题。<br>
+> 依赖中的 graiax-silkcoder 库，若在 Windows 下安装，可能会出现编译失败，安装 `Visual Studio 生成工具` 可解决此问题。<br>
 > > 友情帮助，你可以选择以下任意方式安装：<br>
 > > 1. 通过 Microsoft 官网的 Visual Studio 安装程序安装 `Visual Studio 生成工具`<br>
 > > 2. 下载离线镜像文件安装：<br>
@@ -106,7 +105,7 @@ if __name__ == '__main__':
     s.start()
 
     # 快速测试单句指令
-    # s.unit_test('兔兔语音阿米娅闲置')
+    # s.unit_test('兔兔功能')
 ```
 
 ```bash
